@@ -10,12 +10,14 @@ import { renderInventory, toggleSelected } from './inventory.js';
 import { stageShot } from './shots.js';
 import { playPickup, playWin } from './audio.js';
 import { SCENE_NAMES } from './scenes.js';
+import { nextHint } from './dialogue.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
 const dialogueEl = document.getElementById('dialogue');
 const sceneEl = document.getElementById('scene-name');
 const statusEl = document.getElementById('status');
+const hintEl = document.getElementById('hint');
 
 const params = new URLSearchParams(window.location.search);
 const shotName = params.get('shot');
@@ -72,6 +74,13 @@ function onInventoryClick(item) {
   renderInventory(state, onInventoryClick);
   syncHud();
 }
+
+// The Hint button: one honest line about the next step, never a spoiler
+// of the whole chain. It never moves the keeper or spends an item.
+hintEl.addEventListener('click', () => {
+  state.dialogue = nextHint(state);
+  syncHud();
+});
 
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);

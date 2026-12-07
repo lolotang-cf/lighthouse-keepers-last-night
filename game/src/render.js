@@ -368,6 +368,31 @@ function paintCottage(ctx, state, t, hoveredId, showAllRings) {
     ctx.lineTo(rx - 3, ry + 14);
     ctx.stroke();
   }
+  // the rag on its peg by the fire (until taken)
+  if (!state.flags.ragTaken) {
+    ctx.fillStyle = '#6a5a34';
+    ctx.beginPath();
+    ctx.arc(235, 352, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#c9b896';
+    ctx.beginPath();
+    ctx.moveTo(222, 356);
+    ctx.lineTo(248, 356);
+    ctx.lineTo(246, 394);
+    ctx.lineTo(224, 394);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#8a7a5a';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(60, 55, 40, 0.6)';
+    ctx.beginPath();
+    ctx.moveTo(228, 366);
+    ctx.lineTo(242, 366);
+    ctx.moveTo(227, 378);
+    ctx.lineTo(241, 378);
+    ctx.stroke();
+  }
   // floor
   ctx.fillStyle = '#33241a';
   ctx.fillRect(0, 560, VIEW.width, 160);
@@ -505,6 +530,40 @@ function paintCottage(ctx, state, t, hoveredId, showAllRings) {
     ctx.lineTo(1000, 310);
     ctx.stroke();
   }
+  // the crank handle, left on the sill once Pip has gone to the fire
+  if (state.flags.catFed && !state.flags.crankTaken) {
+    ctx.strokeStyle = '#c9a86a';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(960, 310);
+    ctx.lineTo(1000, 310);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(962, 306, 5, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  // Pip by the fire once fed, purring where Tomas can reach her
+  if (state.flags.catFed) {
+    ctx.fillStyle = '#3a3a44';
+    ctx.beginPath();
+    ctx.ellipse(452, 588, 28, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(476, 580, 9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(470, 572);
+    ctx.lineTo(472, 562);
+    ctx.lineTo(477, 571);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#3a3a44';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(426, 586);
+    ctx.quadraticCurveTo(410, 578, 416, 564);
+    ctx.stroke();
+  }
   // door out
   ctx.fillStyle = '#2c2114';
   ctx.beginPath();
@@ -542,6 +601,25 @@ function paintLamp(ctx, state, t, hoveredId, showAllRings) {
       else ctx.lineTo(x, y);
     }
     ctx.stroke();
+  }
+  // the midnight ship, safe in the beam once the lamp burns
+  if (state.flags.lampLit) {
+    ctx.fillStyle = '#0e1622';
+    ctx.beginPath();
+    ctx.moveTo(1030, 300);
+    ctx.lineTo(1150, 300);
+    ctx.lineTo(1132, 318);
+    ctx.lineTo(1048, 318);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillRect(1082, 268, 6, 34);
+    ctx.fillRect(1062, 282, 34, 18);
+    ctx.fillStyle = '#ffd678';
+    for (const px of [1048, 1072, 1096, 1120]) {
+      ctx.beginPath();
+      ctx.arc(px, 309, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
   // floor
   ctx.fillStyle = '#1e242e';
@@ -592,6 +670,24 @@ function paintLamp(ctx, state, t, hoveredId, showAllRings) {
   ctx.moveTo(622, 386);
   ctx.lineTo(664, 306);
   ctx.stroke();
+  // soot: black streaks across the lens until someone wipes it clean
+  if (!state.flags.lensClean && !lit) {
+    ctx.fillStyle = 'rgba(18, 16, 12, 0.55)';
+    for (const [sx, sy, sr] of [[610, 300, 22], [660, 280, 18], [640, 350, 26], [690, 330, 16], [600, 360, 14]]) {
+      ctx.beginPath();
+      ctx.ellipse(sx, sy, sr, sr * 0.6, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  // a wiped lens shines: one bright diagonal sheen
+  if (state.flags.lensClean && !lit) {
+    ctx.strokeStyle = 'rgba(230, 240, 255, 0.6)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(600, 380);
+    ctx.lineTo(668, 282);
+    ctx.stroke();
+  }
   if (lit) {
     // rotating beam
     const angle = t * 0.6;

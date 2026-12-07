@@ -117,6 +117,18 @@ export function sceneHotspots(scene, state) {
       },
     },
     {
+      id: 'ragHook', label: 'Cleaning rag', x: 235, y: 380, r: 40, walkTo: 260,
+      look: (s) => (s.flags.ragTaken ? 'The peg by the fire, empty. The rag is in my pocket.' : EXAMINE.ragHook),
+      use: (s) => {
+        if (!s.flags.ragTaken) {
+          s.flags.ragTaken = true;
+          giveItem(s, ITEMS.RAG);
+          return 'Taken: a cleaning rag, stiff with old soot. The lamp’s lens will need it.';
+        }
+        return 'The peg is empty now.';
+      },
+    },
+    {
       id: 'logbook', label: 'Logbook', x: 1130, y: 300, r: 40, walkTo: 1060,
       look: () => EXAMINE.logbook,
       use: () => null,
@@ -133,8 +145,14 @@ export function sceneHotspots(scene, state) {
       id: 'lamp', label: 'The great lamp', x: 640, y: 300, r: 110, walkTo: 540,
       look: (s) => (s.flags.lampLit ? 'The lamp burns bright and steady. The beam turns, slow and sure, across the black sea.' : EXAMINE.lamp),
       use: (s, item) => {
+        if (item === ITEMS.RAG && !s.flags.lampLit) {
+          if (s.flags.lensClean) return 'The lens is already clean as a window.';
+          s.flags.lensClean = true;
+          takeItem(s, ITEMS.RAG);
+          return 'You wipe the lens clean — the soot comes away in grey streaks, and the glass shines again.';
+        }
         if (item === ITEMS.MATCHES) {
-          if (s.flags.crankInstalled && s.flags.lampFilled) return lightTheLamp(s);
+          if (s.flags.crankInstalled && s.flags.lampFilled && s.flags.lensClean) return lightTheLamp(s);
           return lampReadinessLine(s);
         }
         if (s.flags.lampLit) return 'It burns. It burns beautifully.';
@@ -169,7 +187,7 @@ export function sceneHotspots(scene, state) {
     },
     {
       id: 'lampWindow', label: 'The great window', x: 1120, y: 260, r: 60, walkTo: 1020,
-      look: () => EXAMINE.lampWindow,
+      look: (s) => (s.flags.lampLit ? 'Through the glass: the midnight ship, turning safe past the rocks in the beam.' : EXAMINE.lampWindow),
       use: () => null,
     },
     {
@@ -189,6 +207,7 @@ function itemName(item) {
     [ITEMS.MATCHES]: 'Matches',
     [ITEMS.FISH]: 'Fish',
     [ITEMS.CRANK]: 'Crank handle',
+    [ITEMS.RAG]: 'Cleaning rag',
   };
   return names[item] ?? 'That';
 }

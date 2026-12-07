@@ -5,8 +5,10 @@
 // /output/dossier.json, the summary the judge reads, with the vendored make.fun library.
 // The game: an original point-and-click adventure in three scenes — the cliff path, the
 // keeper's cottage, the lamp room. Light the great lamp before the midnight ship rounds
-// the rocks: key, matches, fish, crank and oil, chained by the story. Put your 3 or 4 PNG
-// or JPEG screenshots in screenshots/ (the first by name is the cover) and run it.
+// the rocks: key, matches, fish, crank and oil, chained by the story — and a rag from
+// the cottage fire to wipe the soot-black lens clean before the flame will take.
+// Round 3 iteration: the lens puzzle, Pip by the fire, Tomas's deeper memory, a Hint
+// button, and the midnight ship in the lamp-room window once the lamp burns.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:

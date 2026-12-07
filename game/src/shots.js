@@ -28,12 +28,13 @@ export function stageShot(name) {
   if (name === 'lamp') {
     state.scene = SCENES.LAMP;
     state.keeper.x = 500;
-    state.inventory = [ITEMS.OILCAN_EMPTY, ITEMS.MATCHES];
+    state.inventory = [ITEMS.OILCAN_EMPTY, ITEMS.MATCHES, ITEMS.RAG];
     state.flags.lighthouseUnlocked = true;
     state.flags.crankInstalled = true;
     state.flags.lampFilled = true;
     state.flags.oilFull = true;
-    state.dialogue = 'Oil’s in, crank’s in. All it needs now is a flame.';
+    state.flags.ragTaken = true;
+    state.dialogue = 'The lens is black with soot — a wipe with the rag, then a flame.';
     return state;
   }
   if (name === 'win') {
@@ -43,6 +44,7 @@ export function stageShot(name) {
     state.flags.lighthouseUnlocked = true;
     state.flags.crankInstalled = true;
     state.flags.lampFilled = true;
+    state.flags.lensClean = true;
     state.flags.oilFull = true;
     state.flags.lampLit = true;
     state.flags.won = true;

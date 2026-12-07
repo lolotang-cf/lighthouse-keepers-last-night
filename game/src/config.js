@@ -16,6 +16,7 @@ export const ITEMS = {
   MATCHES: 'matches',
   FISH: 'fish',
   CRANK: 'crank-handle',
+  RAG: 'rag',
 };
 
 export const ITEM_NAMES = {
@@ -25,6 +26,7 @@ export const ITEM_NAMES = {
   [ITEMS.MATCHES]: 'Matches',
   [ITEMS.FISH]: 'Smoked fish',
   [ITEMS.CRANK]: 'Crank handle',
+  [ITEMS.RAG]: 'Cleaning rag',
 };
 
 export const WALK_SPEED = 260; // px per second on the ground line

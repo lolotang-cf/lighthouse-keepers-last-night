@@ -20,6 +20,8 @@ export function freshState() {
       lighthouseUnlocked: false,
       crankInstalled: false,
       lampFilled: false,
+      lensClean: false,
+      ragTaken: false,
       lampLit: false,
       metTomas: false,
       tomasThanked: false,

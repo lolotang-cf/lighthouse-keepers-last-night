@@ -23,9 +23,12 @@ A complete point-and-click adventure in three painted scenes:
 
 The puzzles chain through the story: the brass key opens the drawer
 for the matches; the smoked fish coaxes Pip off the crank handle; the
-oil can fills at the barrel; the key opens the lighthouse; crank, oil
-and a flame wake the lamp. Old Tomas remembers what you have done —
+oil can fills at the barrel; a rag from the peg by the fire wipes the
+soot-black lens clean; the key opens the lighthouse; crank, oil, clean
+lens and a flame wake the lamp. Old Tomas remembers what you have done —
 feed his cat and he tells you so; light the lamp and he cheers you.
+Pip pads to the fire once fed. Stuck? The Hint button always names
+the next step.
 
 ## How to play
 
